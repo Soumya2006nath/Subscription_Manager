@@ -3,9 +3,11 @@ package com.submanager.submangerapp.service;
 import com.submanager.submangerapp.entity.Subscription;
 import com.submanager.submangerapp.repository.SubscriptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
@@ -41,6 +43,19 @@ public class SubscriptionService {
     LocalDate futureDate = today.plusDays(3);
 
     return repository.findUpcomingSubscriptions(today, futureDate);
+    }
+    @Scheduled(fixedRate = 60000) // every day at 9 AM
+    public void checkRenewals() {
+    List<Subscription> upcoming = getUpcomingSubscriptions();
+
+    for (Subscription sub : upcoming) {
+        System.out.println(
+    "🔔 " + sub.getName() +
+    " will renew in " +
+    ChronoUnit.DAYS.between(LocalDate.now(), sub.getNextBillingDate()) +
+    " days"
+);
+    }
     }
 
 }
