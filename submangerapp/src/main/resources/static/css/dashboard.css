@@ -1,0 +1,46 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#4EA685;
+    margin:0;
+}
+
+nav{
+    background:#4EA685;
+    color:#4EA685;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-between;
+}
+
+.stats{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#4EA685;
+    padding:20px;
+    border-radius:10px;
+    width:200px;
+}
+
+.add-form{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.add-form input,
+.add-form select{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    width:300px;
+}
+
+#subscriptionContainer{
+    padding:20px;
+}

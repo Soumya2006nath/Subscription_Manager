@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <nav>
+        <h2>Subscription Manager</h2>
+
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Monthly Cost</h3>
+            <p id="totalCost">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Upcoming Renewals</h3>
+            <p id="upcomingCount">0</p>
+        </div>
+
+    </div>
+
+    <div class="add-form">
+
+        <h2>Add Subscription</h2>
+
+        <input type="text" id="name" placeholder="Name">
+
+        <input type="number" id="cost" placeholder="Cost">
+
+        <select id="billingCycle">
+            <option>MONTHLY</option>
+            <option>YEARLY</option>
+        </select>
+
+        <input type="date" id="billingDate">
+
+        <input type="text" id="category" placeholder="Category">
+
+        <button onclick="addSubscription()">
+            Add
+        </button>
+
+    </div>
+
+    <div id="subscriptionContainer">
+
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+
+</body>
+</html>
